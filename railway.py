@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template_string
 import pandas as pd
+import os  # Needed for environment variables
 
 app = Flask(__name__)
 
@@ -63,4 +64,5 @@ def home():
     return render_template_string(html_code, output=output)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))  # Use Render's assigned port if available
+    app.run(host="0.0.0.0", port=port, debug=True)
